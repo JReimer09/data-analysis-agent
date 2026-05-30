@@ -1,0 +1,55 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Test / tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# ---- Virtual environments ----
+# The SessionStart hook builds a venv in the plugin data dir at runtime,
+# so no venv should ever be committed.
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Plugin runtime artifacts ----
+# Created in the user's project by the review paths; never commit them.
+.analysis-agent-workspace/
+.monitor_backups/
+
+# Pipeline outputs produced by analyze.py / ask.py
+summary.json
+run_status.json
+dashboard.html
+*_report.docx
+*_report.html
+*_report.pptx
+report.docx
+report.html
+report.pptx
+
+# ---- Secrets ----
+.env
+.env.*
+*.pem
+*.key
+
+# ---- OS / editor cruft ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/

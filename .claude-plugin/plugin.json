@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "data-analysis-agent",
+  "displayName": "Data Analysis Agent",
+  "version": "0.2.0",
+  "description": "Ingests a dataset, cleans it, runs EDA, optional tabular prediction and time-series forecasting, then produces a DOCX report plus optional HTML and PPTX. Includes an autonomous pipeline-review agent.",
+  "author": {
+    "name": "Josh"
+  },
+  "license": "LicenseRef-PolyForm-Noncommercial-1.0.0",
+  "keywords": ["data-analysis", "eda", "forecasting", "reporting", "automl"],
+  "userConfig": {
+    "anthropic_api_key": {
+      "type": "string",
+      "title": "Anthropic API key",
+      "description": "Only needed for the /review-pipeline skill, which runs an SDK-based agent that audits and self-fixes the analysis pipeline. The /analyze skill does not need it.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

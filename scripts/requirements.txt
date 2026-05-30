@@ -1,0 +1,23 @@
+# Core analysis pipeline (analyze.py + pipeline/*.py)
+# pandas 2 and 3 are both supported. The pipeline used to assume text columns
+# had `object` dtype (e.g. `if df[col].dtype == object` gated currency->numeric
+# coercion); pandas 3.0's default `str` dtype broke that path. Text-column checks
+# now go through pipeline/dtypes.py (is_text_dtype / TEXT_DTYPES / CATEGORICAL_DTYPES),
+# which match object, the `string` extension dtype, and the pandas-3 `str` dtype
+# alike, with no deprecation warnings. The regression suite runs green on 2.x and 3.x.
+pandas>=2.1
+numpy
+scikit-learn
+matplotlib
+seaborn
+statsmodels
+shap
+python-docx
+python-pptx
+openpyxl
+pyarrow
+
+# Pipeline-review agent (monitor.py)
+anthropic
+python-dotenv
+pytest
